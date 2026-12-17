@@ -1373,9 +1373,10 @@ button.keycap {
 
 .lightbox-controls {
     position: fixed;
-    left: 50%;
+    left: 0;
+    right: 0;
     bottom: 1.25rem;
-    translate: -50% 0;
+    justify-content: center;
     display: flex;
     align-items: center;
     gap: 1rem;
