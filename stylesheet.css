@@ -1,0 +1,400 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Martian+Mono:wght@100..800&display=swap');
+ 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: IBM Plex Sans, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    
+    /*KEYCAPS*/
+    --s: 0.6;
+    --stroke: round(calc(6.5px * var(--s)), 1px);
+    --r:      round(calc(20px  * var(--s)), 1px);
+    --h:      round(calc(74px  * var(--s)), 1px);
+    --offset: round(calc(19px  * var(--s)), 1px);
+    --press:  round(calc(var(--offset) * 0.4), 1px);
+
+    /*COLORS*/
+    --white: #eeeeee;
+    --black: #111111;
+    --green-light: #C2DD78;
+    --green-dark: #95BA82;
+    --blue-light: #82B1E6;
+    --blue-dark: #7890CE;
+    --orange-light: #F1C063;
+    --orange-dark: #E59262;
+    --pink-light: #DF7AD3;
+    --pink-dark: #BC67CF;
+
+    /*FONT*/
+    font-size: 100%;
+
+    --font-xs: 0.75rem;   /* ~12px  | Captions, fine print */
+    --font-s:  0.875rem;  /* ~14px  | Small text, secondary UI labels */
+    --font-m:  1rem;      /*  16px  | Body copy, standard text */
+    --font-l:  1.25rem;   /*  20px  | H3, subheaders, large body introduction */
+    --font-xl: 1.563rem;  /* ~25px  | H2, section headings */
+    
+    /* Optional: Extended scale for larger hero headers */
+    --font-2xl: 1.953rem; /* ~31px  | H1, page titles */
+    --font-3xl: 2.441rem; /* ~39px  | Hero display text */
+}
+
+html {
+    background-color: var(--white);
+}
+ 
+h1, h2 {
+    font-family: Martian Mono, monospace;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+h1, h2, h3, p {
+    color: var(--black);
+    margin: 1rem auto;
+}
+
+p {
+    font-size: var(--font-m);
+}
+
+h1 {
+    font-size: var(--font-2xl);
+}
+
+h2 {
+    font-size: var(--font-xl);
+}
+
+h3 {
+    font-size: var(--font-l);
+}
+
+[id] {
+  scroll-margin-top: 1.6rem; 
+}
+
+.category-text {
+    margin: 0;
+    font-style: oblique;
+    font-weight: 600;
+    color: rgb(17, 17, 17, 75%);
+}
+
+.title {
+    font-family: Martian mono;
+    color:#111111;
+    font-weight: 800;
+    font-size: 2.8rem;
+    letter-spacing: -4px;
+}
+
+/*Scrollbar hidden*/
+
+.element {
+  scrollbar-width: none;          /* Firefox */
+  -ms-overflow-style: none;       /* IE and Edge */
+}
+
+.element::-webkit-scrollbar {
+  display: none;                  /* Chrome, Safari, and Opera */
+}
+
+.green-cap {
+    --key: #C2DD78;
+    --key-dark: #95BA82;
+}
+
+.blue-cap {
+    --key: #82B1E6;
+    --key-dark: #7890CE;
+}
+
+.orange-cap {
+    --key: #F1C063;
+    --key-dark: #E59262;
+}
+
+.pink-cap {
+    --key: #DF7AD3;
+    --key-dark: #BC67CF;
+}
+ 
+/* ---------- KEYCAP ----------
+Dva oblika ISTE veličine (gornji = .keycap-top, donji = ::before).
+Gornji je pomeren nagore za --offset, pa se donji vidi kao traka ispod njega.
+Mere su izmerene sa logoa (u px logoa): visina 74, linija 6.5, radijus 20,
+pomeraj 19. Sve se skalira jednim brojem --s.
+ 
+Na hover se oba oblika (zajedno sa borderima) obično prelivaju (ease) u svoju
+boju: gornji u --key, donji u --key-dark. Bez klizanja sa leva na desno.
+*/
+ 
+.keycap {
+    position: relative;
+    display: inline-block;
+    isolation: isolate;
+    padding-bottom: var(--offset);
+    color: var(--black);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+    min-width: 3rem;
+    margin: 0.5rem 0.5rem 0.5rem 0;
+}
+ 
+/* Zajednički izgled oba oblika */
+.keycap::before,
+.keycap-top {
+    box-sizing: border-box;
+    height: var(--h);
+    border: var(--stroke) solid var(--black);
+    border-radius: var(--r);
+    background-color: var(--white);
+}
+ 
+/* Donji oblik */
+.keycap::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0 0;
+    z-index: 0;
+}
+ 
+.keycap::before {
+    transition: background-color 0.1s ease-in, border-color 0.1s ease-out;
+}
+ 
+/* Gornji oblik (sa tekstom) */
+.keycap-top {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 1em;
+    font: 800 1.125rem/1 'Martian Mono', monospace;
+    letter-spacing: -1px;
+    transition:
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.12s ease-out;
+}
+ 
+/* Hover: pozadina i border svakog oblika idu u njegovu boju */
+.keycap:is(:hover, :focus-visible)::before {
+    background-color: var(--key-dark);
+    border-color: var(--key-dark);
+}
+ 
+.keycap:is(:hover, :focus-visible) .keycap-top {
+    background-color: var(--key);
+    border-color: var(--key);
+}
+ 
+/* Klik: gornji oblik se spusti ka donjem
+   (redosled trajanja prati redosled u transition-u iznad) */
+.keycap:active .keycap-top {
+    transform: translateY(var(--press));
+    transition-duration: 0.3s, 0.3s, 0.05s;
+}
+ 
+.keycap:focus-visible {
+    outline: 3px solid var(--black);
+    outline-offset: 4px;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    .keycap::before,
+    .keycap-top { transition: none; }
+}
+ 
+/* NAVIGATION */
+ 
+html {
+  scroll-padding-top: 5rem;   /* sekcije se ne kriju ispod zalepljenog headera */
+}
+ 
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem;
+  min-height: 5rem;
+  background-color: #eeeeee;
+}
+ 
+.logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+    max-height: 4rem;
+    border-radius: 0;
+}
+ 
+.menu-toggle {
+  position: relative;
+  z-index: 2;              /* iznad zamućenja kad je meni otvoren */
+  font-size: 1.75rem;
+  color: var(--black);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+ 
+body.menu-open {
+  overflow: hidden;
+}
+ 
+/* Mobilni meni: preko cele strane, ne pomera sadržaj */
+.site-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  overflow-y: auto;
+  visibility: hidden;
+  background-color: color-mix(in srgb, var(--white) 0%, transparent);
+  -webkit-backdrop-filter: blur(0px);
+  backdrop-filter: blur(0px);
+  /* visibility se gasi tek kad se zamućenje povuče */
+  transition:
+    backdrop-filter 0.35s ease-in,
+    -webkit-backdrop-filter 0.35s ease-in,
+    background-color 0.35s ease-in,
+    visibility 0s linear 0.35s;
+}
+
+.site-nav a:first-child {
+    margin-top: 5rem;
+}
+ 
+.site-nav.is-open {
+  visibility: visible;
+  background-color: color-mix(in srgb, var(--white) 10%, transparent);
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  transition:
+    backdrop-filter 0.2s ease-in,
+    -webkit-backdrop-filter 0.2s ease-in,
+    background-color 0.2s ease-in,
+    visibility 0s;
+}
+ 
+/* Dugmići se spuštaju i pojavljuju jedan za drugim */
+.site-nav .keycap {
+  opacity: 0;
+  transform: translateY(-0.75rem);
+  transition: opacity 0.1s ease, transform 0.3s ease;
+}
+ 
+.site-nav.is-open .keycap {
+  opacity: 1;
+  transform: none;
+}
+ 
+.site-nav.is-open .keycap:nth-child(1) { transition-delay: 0.02s; }
+.site-nav.is-open .keycap:nth-child(2) { transition-delay: 0.04s; }
+.site-nav.is-open .keycap:nth-child(3) { transition-delay: 0.08s; }
+.site-nav.is-open .keycap:nth-child(4) { transition-delay: 0.16s; }
+ 
+/* Desktop */
+@media (min-width: 40em) {
+  .menu-toggle {
+    display: none;
+  }
+ 
+  .site-nav {
+    position: static;
+    flex-direction: row;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    padding: 0;
+    margin: 0;
+    overflow: visible;
+    visibility: visible;
+    background-color: transparent;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    transition: none;
+  }
+
+  .site-nav a:first-child {
+    margin-top: 0;
+  }
+ 
+  .site-nav .keycap {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  body {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .site-nav .keycap { transition: none; }
+}
+
+/*TEMP*/
+
+section {
+    padding: 1rem;
+    margin: 1rem;
+}
+
+img {
+    max-height: 180px;
+    margin: 0 auto;
+    border-radius: 20px;
+}
+
+.cta a {
+    margin: 0 auto;
+}
+
+/*HERO*/
+
+/*ABOUT*/
+
+.about {
+    background-color: var(--blue-light);
+    border-radius: 20px;
+}
+
+/*PROJECTS*/
+
+.projects .card {
+    margin: 1rem auto;
+    padding: 1rem 1rem;
+    background-color: var(--green-light);
+    border-radius: 20px;
+}
+
+/*EVENTS*/
+
+.events .card {
+    margin: 1rem auto;
+    padding: 1rem 1rem;
+    background-color: var(--orange-light);
+    border-radius: 20px;
+}
