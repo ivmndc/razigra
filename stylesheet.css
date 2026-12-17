@@ -1,27 +1,19 @@
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Martian+Mono:wght@100..800&display=swap');
- 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    font-family: IBM Plex Sans, sans-serif;
-    scroll-behavior: smooth;
-}
+/* =========================================================
+   RAZIGRA — stylesheet
+   Redosled: 1. promenljive  2. osnova  3. keycap  4. header/nav
+             5. sekcije početne  6. footer  7. podstranice
+   ========================================================= */
+
+
+/* ---------- 1. PROMENLJIVE ---------- */
 
 :root {
-    
-    /*KEYCAPS*/
-    --s: 0.6;
-    --stroke: round(calc(6.5px * var(--s)), 1px);
-    --r:      round(calc(20px  * var(--s)), 1px);
-    --h:      round(calc(74px  * var(--s)), 1px);
-    --offset: round(calc(19px  * var(--s)), 1px);
-    --press:  round(calc(var(--offset) * 0.4), 1px);
-
-    /*COLORS*/
+    /* Boje */
     --white: #eeeeee;
+    --surface: #f8f8f6;         /* pozadina kartica */
     --black: #111111;
+    --ink-soft: rgb(17 17 17 / 70%);
+
     --green-light: #C2DD78;
     --green-dark: #95BA82;
     --blue-light: #82B1E6;
@@ -31,112 +23,170 @@
     --pink-light: #DF7AD3;
     --pink-dark: #BC67CF;
 
-    /*FONT*/
-    font-size: 100%;
+    /* Fontovi */
+    --font-body: "IBM Plex Sans", sans-serif;
+    --font-display: "Martian Mono", monospace;
 
-    --font-xs: 0.75rem;   /* ~12px  | Captions, fine print */
-    --font-s:  0.875rem;  /* ~14px  | Small text, secondary UI labels */
-    --font-m:  1rem;      /*  16px  | Body copy, standard text */
-    --font-l:  1.25rem;   /*  20px  | H3, subheaders, large body introduction */
-    --font-xl: 1.563rem;  /* ~25px  | H2, section headings */
-    
-    /* Optional: Extended scale for larger hero headers */
-    --font-2xl: 1.953rem; /* ~31px  | H1, page titles */
-    --font-3xl: 2.441rem; /* ~39px  | Hero display text */
+    --font-xs: 0.75rem;   /* ~12px | sitan tekst, oznake */
+    --font-s:  0.875rem;  /* ~14px | sporedan tekst */
+    --font-m:  1rem;      /*  16px | običan tekst */
+    --font-l:  1.25rem;   /* ~20px | H3, uvodni tekst */
+    --font-xl: 1.563rem;  /* ~25px | manji H2 */
+
+    /* Oblici — "tvrda senka" je donji deo keycap-a, isti jezik kao logo */
+    --stroke-ui: 3px;
+    --radius-card: 14px;
+    --radius-img: 6px;          /* stavi 0 ako želiš oštre ivice slika */
+    --shadow-hard: 0 6px 0 var(--black);
+    --shadow-hard-up: 0 9px 0 var(--black);
+
+    /* Raspored */
+    --max-w: 1200px;
+
+    /* Tekst na pastelnim bojama je uvek taman, i u tamnoj temi */
+    --on-color: #111111;
+    --ink: var(--black);
+}
+
+/* ---------- TAMNA TEMA ----------
+   Uključuje se dugmetom u headeru (data-theme="dark" na <html>).
+   --white je "pozadina", --black je "tekst i linije", pa se samo zamene. */
+
+[data-theme="dark"] {
+    --white: #151515;
+    --surface: #1e1e1e;
+    --black: #e8e8e8;
+    --ink-soft: rgb(232 232 232 / 70%);
+    color-scheme: dark;
+}
+
+/* Na pastelnim pozadinama tekst ostaje taman */
+[data-theme="dark"] :is(.tag, .pillar-icon, .contact-tile),
+[data-theme="dark"] .keycap:is(:hover, :focus-visible, :active, [aria-current]) .keycap-top,
+[data-theme="dark"] :is(.prose, .facts) a:is(:hover, :focus-visible),
+[data-theme="dark"] :is(.lang-switch, .theme-toggle):is(:hover, :active) {
+    color: var(--on-color);
+}
+
+/* Marker ispod naslova: tanja traka pri dnu, da svetla slova ne leže na pastelu */
+[data-theme="dark"] .highlight {
+    background: linear-gradient(transparent 80%, var(--hl, var(--green-light)) 80%, var(--hl, var(--green-light)) 94%, transparent 94%);
+}
+
+/* Crni logo postaje beo */
+[data-theme="dark"] .logo img {
+    filter: invert(1);
+}
+
+/* Footer ostaje taman, uz liniju da se odvoji od pozadine */
+[data-theme="dark"] .site-footer {
+    background: #0c0c0c;
+    color: #eeeeee;
+    border-top: var(--stroke-ui) solid var(--black);
+}
+
+/* Ilustracija u heroju zadržava tamne konture (osim tačkica i prstena) */
+[data-theme="dark"] .hero-art {
+    --black: #111111;
+    --white: #eeeeee;
+}
+
+
+/* ---------- 2. OSNOVA ---------- */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 html {
     background-color: var(--white);
-}
- 
-h1, h2 {
-    font-family: Martian Mono, monospace;
-    font-weight: 800;
-    letter-spacing: -1px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;   /* sekcije se ne kriju ispod zalepljenog headera */
 }
 
-h1, h2, h3, p {
+body {
+    font-family: var(--font-body);
+    font-size: var(--font-m);
+    line-height: 1.6;
     color: var(--black);
-    margin: 1rem auto;
 }
+
+body.menu-open,
+body.lightbox-open {
+    overflow: hidden;
+}
+
+img {
+    display: block;   /* bez ovoga slika je "inline" i margin: auto ne centrira */
+    max-width: 100%;
+    height: auto;
+}
+
+a {
+    color: inherit;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+}
+
+h1 { font-size: clamp(2rem, 1.2rem + 3.4vw, 3.4rem); }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.8vw, 2.4rem); }
+h3 { font-size: var(--font-l); letter-spacing: -0.03em; }
 
 p {
-    font-size: var(--font-m);
+    max-width: 65ch;
 }
 
-h1 {
-    font-size: var(--font-2xl);
+.container {
+    width: min(100% - 2rem, var(--max-w));
+    margin-inline: auto;
 }
 
-h2 {
-    font-size: var(--font-xl);
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 200;
+    padding: 0.5rem 1rem;
+    background: var(--black);
+    color: var(--white);
+    border-radius: 8px;
 }
 
-h3 {
-    font-size: var(--font-l);
+.skip-link:focus {
+    top: 1rem;
 }
 
-[id] {
-  scroll-margin-top: 1.6rem; 
+:focus-visible {
+    outline: 3px solid var(--black);
+    outline-offset: 4px;
 }
 
-.category-text {
-    margin: 0;
-    font-style: oblique;
-    font-weight: 600;
-    color: rgb(17, 17, 17, 75%);
-}
 
-.title {
-    font-family: Martian mono;
-    color:#111111;
-    font-weight: 800;
-    font-size: 2.8rem;
-    letter-spacing: -4px;
-}
-
-/*Scrollbar hidden*/
-
-.element {
-  scrollbar-width: none;          /* Firefox */
-  -ms-overflow-style: none;       /* IE and Edge */
-}
-
-.element::-webkit-scrollbar {
-  display: none;                  /* Chrome, Safari, and Opera */
-}
-
-.green-cap {
-    --key: #C2DD78;
-    --key-dark: #95BA82;
-}
-
-.blue-cap {
-    --key: #82B1E6;
-    --key-dark: #7890CE;
-}
-
-.orange-cap {
-    --key: #F1C063;
-    --key-dark: #E59262;
-}
-
-.pink-cap {
-    --key: #DF7AD3;
-    --key-dark: #BC67CF;
-}
- 
-/* ---------- KEYCAP ----------
-Dva oblika ISTE veličine (gornji = .keycap-top, donji = ::before).
-Gornji je pomeren nagore za --offset, pa se donji vidi kao traka ispod njega.
-Mere su izmerene sa logoa (u px logoa): visina 74, linija 6.5, radijus 20,
-pomeraj 19. Sve se skalira jednim brojem --s.
- 
-Na hover se oba oblika (zajedno sa borderima) obično prelivaju (ease) u svoju
-boju: gornji u --key, donji u --key-dark. Bez klizanja sa leva na desno.
+/* ---------- 3. KEYCAP ----------
+   Dva oblika ISTE veličine (gornji = .keycap-top, donji = ::before).
+   Gornji je pomeren nagore za --offset, pa se donji vidi kao traka ispod njega.
+   Mere su izmerene sa logoa (u px logoa): visina 74, linija 6.5, radijus 20,
+   pomeraj 19. Sve se skalira jednim brojem --s (.keycap--lg ga povećava).
 */
- 
+
 .keycap {
+    --s: 0.6;
+    --stroke: round(calc(6.5px * var(--s)), 1px);
+    --r:      round(calc(20px  * var(--s)), 1px);
+    --h:      round(calc(74px  * var(--s)), 1px);
+    --offset: round(calc(19px  * var(--s)), 1px);
+    --press:  round(calc(var(--offset) * 0.5), 1px);    /* klik: spusti se */
+    --hint:   round(calc(var(--offset) * 0.2), 1px);    /* hover: samo nagovesti klik */
+
     position: relative;
     display: inline-block;
     isolation: isolate;
@@ -145,31 +195,35 @@ boju: gornji u --key, donji u --key-dark. Bez klizanja sa leva na desno.
     text-decoration: none;
     -webkit-tap-highlight-color: transparent;
     min-width: 3rem;
-    margin: 0.5rem 0.5rem 0.5rem 0;
 }
- 
+
+.keycap--lg {
+    --s: 0.75;
+}
+
+.green-cap  { --key: var(--green-light);  --key-dark: var(--green-dark); }
+.blue-cap   { --key: var(--blue-light);   --key-dark: var(--blue-dark); }
+.orange-cap { --key: var(--orange-light); --key-dark: var(--orange-dark); }
+.pink-cap   { --key: var(--pink-light);   --key-dark: var(--pink-dark); }
+
 /* Zajednički izgled oba oblika */
 .keycap::before,
 .keycap-top {
-    box-sizing: border-box;
     height: var(--h);
     border: var(--stroke) solid var(--black);
     border-radius: var(--r);
     background-color: var(--white);
 }
- 
+
 /* Donji oblik */
 .keycap::before {
     content: "";
     position: absolute;
     inset: auto 0 0 0;
     z-index: 0;
+    transition: background-color 0.12s ease, border-color 0.12s ease;
 }
- 
-.keycap::before {
-    transition: background-color 0.1s ease-in, border-color 0.1s ease-out;
-}
- 
+
 /* Gornji oblik (sa tekstom) */
 .keycap-top {
     position: relative;
@@ -178,223 +232,1179 @@ boju: gornji u --key, donji u --key-dark. Bez klizanja sa leva na desno.
     align-items: center;
     justify-content: center;
     padding-inline: 1em;
-    font: 800 1.125rem/1 'Martian Mono', monospace;
+    font: 800 calc(1.875rem * var(--s)) / 1 var(--font-display);
     letter-spacing: -1px;
+    white-space: nowrap;
     transition:
-        background-color 0.3s ease,
-        border-color 0.3s ease,
+        background-color 0.12s ease,
+        border-color 0.12s ease,
         transform 0.12s ease-out;
 }
- 
-/* Hover: pozadina i border svakog oblika idu u njegovu boju */
-.keycap:is(:hover, :focus-visible)::before {
+
+/* Boja: pozadina i border svakog oblika idu u njegovu boju.
+   Važi za fokus tastaturom, trenutnu stranicu i KLIK/TAP (:active),
+   pa se boja vidi i na telefonu, gde hover ne postoji. */
+.keycap:is(:focus-visible, :active, [aria-current])::before {
     background-color: var(--key-dark);
     border-color: var(--key-dark);
 }
- 
-.keycap:is(:hover, :focus-visible) .keycap-top {
+
+.keycap:is(:focus-visible, :active, [aria-current]) .keycap-top {
     background-color: var(--key);
     border-color: var(--key);
 }
- 
-/* Klik: gornji oblik se spusti ka donjem
-   (redosled trajanja prati redosled u transition-u iznad) */
+
+/* Hover samo na uređajima sa mišem — na telefonu bi boja "zaglavila" posle tapa */
+@media (hover: hover) {
+    .keycap:hover::before {
+        background-color: var(--key-dark);
+        border-color: var(--key-dark);
+    }
+
+    .keycap:hover .keycap-top {
+        background-color: var(--key);
+        border-color: var(--key);
+        transform: translateY(var(--hint));   /* malo se spusti, kao da poziva na klik */
+    }
+}
+
+/* Klik: gornji oblik se spusti do kraja */
 .keycap:active .keycap-top {
     transform: translateY(var(--press));
-    transition-duration: 0.3s, 0.3s, 0.05s;
+    transition-duration: 0.05s;
 }
- 
-.keycap:focus-visible {
-    outline: 3px solid var(--black);
-    outline-offset: 4px;
+
+/* Dugme (<button>) koje izgleda kao keycap */
+button.keycap {
+    font: inherit;
+    background: none;
+    border: 0;
+    cursor: pointer;
 }
- 
-@media (prefers-reduced-motion: reduce) {
-    .keycap::before,
-    .keycap-top { transition: none; }
+
+
+/* ---------- 4. HEADER I NAVIGACIJA ---------- */
+
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: var(--white);
+    border-bottom: 2px solid transparent;
+    transition: border-color 0.2s ease;
 }
- 
-/* NAVIGATION */
- 
-html {
-  scroll-padding-top: 5rem;   /* sekcije se ne kriju ispod zalepljenog headera */
+
+.site-header.is-scrolled {
+    border-bottom-color: var(--black);
 }
- 
-header {
-  position: sticky;
-  top: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 1rem;
-  padding: 1rem;
-  min-height: 5rem;
-  background-color: #eeeeee;
+
+.header-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: 5rem;
+    padding-block: 0.75rem;
 }
- 
+
 .logo {
-  position: relative;
-  display: flex;
-  align-items: center;
+    position: relative;
+    z-index: 2;   /* ostaje vidljiv iznad otvorenog menija */
+    display: flex;
+    align-items: center;
 }
 
 .logo img {
-    max-height: 4rem;
-    border-radius: 0;
-}
- 
-.menu-toggle {
-  position: relative;
-  z-index: 2;              /* iznad zamućenja kad je meni otvoren */
-  font-size: 1.75rem;
-  color: var(--black);
-  background: none;
-  border: none;
-  cursor: pointer;
-}
- 
-body.menu-open {
-  overflow: hidden;
-}
- 
-/* Mobilni meni: preko cele strane, ne pomera sadržaj */
-.site-nav {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  overflow-y: auto;
-  visibility: hidden;
-  background-color: color-mix(in srgb, var(--white) 0%, transparent);
-  -webkit-backdrop-filter: blur(0px);
-  backdrop-filter: blur(0px);
-  /* visibility se gasi tek kad se zamućenje povuče */
-  transition:
-    backdrop-filter 0.35s ease-in,
-    -webkit-backdrop-filter 0.35s ease-in,
-    background-color 0.35s ease-in,
-    visibility 0s linear 0.35s;
+    height: clamp(2.5rem, 2rem + 1.5vw, 3.25rem);
+    width: auto;
 }
 
-.site-nav a:first-child {
-    margin-top: 5rem;
+.menu-toggle {
+    position: relative;
+    z-index: 2;   /* iznad zamućenja kad je meni otvoren */
+    width: 3rem;
+    height: 3rem;
+    font-size: 1.75rem;
+    color: var(--black);
+    background: none;
+    border: none;
+    cursor: pointer;
 }
- 
+
+/* Prekidač jezika SR / EN — mali taster, isti jezik kao keycap */
+.lang-switch,
+.theme-toggle {
+    position: relative;
+    z-index: 2;
+    order: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.25rem;
+    height: 2rem;
+    padding: 0 0.55rem;
+    cursor: pointer;
+    font: 800 var(--font-xs) / 1 var(--font-display);
+    letter-spacing: 0.02em;
+    color: var(--black);
+    text-decoration: none;
+    background: var(--white);
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: 8px;
+    box-shadow: 0 4px 0 var(--black);
+    transition: transform 0.12s ease-out, box-shadow 0.12s ease-out, background-color 0.12s ease;
+}
+
+.lang-switch {
+    margin-left: auto;
+}
+
+.theme-toggle svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Prikazuje se mesec u svetloj temi, sunce u tamnoj */
+.theme-toggle .icon-sun,
+[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+:is(.lang-switch, .theme-toggle):active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 var(--black);
+    background: var(--green-light);
+}
+
+@media (hover: hover) {
+    :is(.lang-switch, .theme-toggle):hover {
+        transform: translateY(1px);
+        box-shadow: 0 3px 0 var(--black);
+        background: var(--green-light);
+    }
+}
+
+.menu-toggle {
+    order: 2;
+}
+
+/* Mobilni meni: preko cele strane, ne pomera sadržaj */
+.site-nav {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding: 6rem 1rem 1rem;
+    overflow-y: auto;
+    visibility: hidden;
+    background-color: color-mix(in srgb, var(--white) 0%, transparent);
+    -webkit-backdrop-filter: blur(0px);
+    backdrop-filter: blur(0px);
+    /* visibility se gasi tek kad se zamućenje povuče */
+    transition:
+        backdrop-filter 0.35s ease-in,
+        -webkit-backdrop-filter 0.35s ease-in,
+        background-color 0.35s ease-in,
+        visibility 0s linear 0.35s;
+}
+
 .site-nav.is-open {
-  visibility: visible;
-  background-color: color-mix(in srgb, var(--white) 10%, transparent);
-  -webkit-backdrop-filter: blur(4px);
-  backdrop-filter: blur(4px);
-  transition:
-    backdrop-filter 0.2s ease-in,
-    -webkit-backdrop-filter 0.2s ease-in,
-    background-color 0.2s ease-in,
-    visibility 0s;
+    visibility: visible;
+    background-color: color-mix(in srgb, var(--white) 60%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+    transition:
+        backdrop-filter 0.2s ease-in,
+        -webkit-backdrop-filter 0.2s ease-in,
+        background-color 0.2s ease-in,
+        visibility 0s;
 }
- 
+
 /* Dugmići se spuštaju i pojavljuju jedan za drugim */
 .site-nav .keycap {
-  opacity: 0;
-  transform: translateY(-0.75rem);
-  transition: opacity 0.1s ease, transform 0.3s ease;
+    opacity: 0;
+    transform: translateY(-0.75rem);
+    transition: opacity 0.1s ease, transform 0.3s ease;
 }
- 
+
 .site-nav.is-open .keycap {
-  opacity: 1;
-  transform: none;
+    opacity: 1;
+    transform: none;
 }
- 
+
 .site-nav.is-open .keycap:nth-child(1) { transition-delay: 0.02s; }
 .site-nav.is-open .keycap:nth-child(2) { transition-delay: 0.04s; }
 .site-nav.is-open .keycap:nth-child(3) { transition-delay: 0.08s; }
 .site-nav.is-open .keycap:nth-child(4) { transition-delay: 0.16s; }
- 
+
 /* Desktop */
-@media (min-width: 40em) {
-  .menu-toggle {
-    display: none;
-  }
- 
-  .site-nav {
-    position: static;
-    flex-direction: row;
-    align-items: flex-end;
+@media (min-width: 48em) {
+    .menu-toggle {
+        display: none;
+    }
+
+    .site-nav {
+        order: 1;
+        margin-left: auto;
+        position: static;
+        flex-direction: row;
+        align-items: flex-end;
+        gap: 0.5rem;
+        padding: 0;
+        overflow: visible;
+        visibility: visible;
+        background-color: transparent;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        transition: none;
+    }
+
+    .site-nav .keycap {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .lang-switch,
+    .theme-toggle {
+        order: 2;
+        align-self: center;
+        margin-top: -0.5rem;   /* poravnato sa vrhom dugmića u meniju */
+    }
+
+    .lang-switch {
+        margin-left: 0.25rem;
+    }
+}
+
+
+/* ---------- 5. SEKCIJE POČETNE ---------- */
+
+.section {
+    padding-block: clamp(3rem, 8vw, 6rem);
+}
+
+.section-head {
+    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.section-head h2 {
+    margin-top: 0.5rem;
+}
+
+.section-lead {
+    margin-top: 0.75rem;
+    font-size: var(--font-l);
+    color: var(--ink-soft);
+}
+
+/* Mala oznaka iznad naslova: "01 / Ko smo mi?" */
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font: 700 var(--font-xs) / 1.2 var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+}
+
+.eyebrow::before {
+    content: "";
+    flex: none;
+    width: 0.8rem;
+    height: 0.8rem;
+    border: 2px solid var(--black);
+    border-radius: 4px;
+    background: var(--accent, var(--black));
+}
+
+/* Svaka sekcija ima boju svog dugmeta u meniju */
+.about    { --accent: var(--green-light); }
+.projects { --accent: var(--blue-light); }
+.events   { --accent: var(--orange-light); }
+.contact  { --accent: var(--pink-light); }
+
+
+/* HERO */
+
+.hero {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    padding-block: clamp(2rem, 6vw, 5rem) clamp(2rem, 6vw, 4rem);
+}
+
+.highlight {
+    background: linear-gradient(transparent 62%, var(--hl, var(--green-light)) 62%, var(--hl, var(--green-light)) 92%, transparent 92%);
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+}
+
+.hero-lead {
+    margin-top: 1.5rem;
+    font-size: var(--font-l);
+    color: var(--ink-soft);
+}
+
+.hero-actions {
+    display: flex;
     flex-wrap: wrap;
-    padding: 0;
-    margin: 0;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.hero-art svg {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+    margin-inline: auto;
     overflow: visible;
-    visibility: visible;
-    background-color: transparent;
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    transition: none;
-  }
+}
 
-  .site-nav a:first-child {
+.hero-art text {
+    font-family: var(--font-display);
+    font-weight: 800;
+    fill: var(--black);
+}
+
+/* Lebdenje */
+.hero-art .float,
+.hero-art .spin {
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.hero-art .float { animation: float 6s ease-in-out infinite; }
+.hero-art .f2    { animation-duration: 7s; animation-delay: -2s; }
+.hero-art .f3    { animation-duration: 8s; animation-delay: -4s; }
+.hero-art .spin  { animation: spin 16s linear infinite; }
+.hero-art .spin-slow { animation-duration: 24s; animation-direction: reverse; }
+
+@keyframes float {
+    50% { transform: translateY(-10px) rotate(2deg); }
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Tasteri na ilustraciji mogu da se "pritisnu" */
+.hero-art .key-top {
+    transition: transform 0.12s ease-out;
+}
+
+.hero-art .key:hover .key-top {
+    transform: translateY(9px);
+}
+
+@media (min-width: 56em) {
+    .hero {
+        grid-template-columns: 1.1fr 1fr;
+        min-height: min(calc(90vh - 5rem), 46rem);
+    }
+}
+
+
+/* O NAMA */
+
+.about-grid {
+    display: grid;
+    gap: 2.5rem;
+}
+
+.about-text p {
+    font-size: var(--font-l);
+}
+
+.about-text p + p {
+    margin-top: 1.25rem;
+    font-size: var(--font-m);
+    color: var(--ink-soft);
+}
+
+.pillars {
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.pillar {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1.25rem;
+    background: var(--surface);
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
+}
+
+.pillar-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    font: 800 var(--font-s) / 1 var(--font-display);
+    letter-spacing: -0.05em;
+    background: var(--c);
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: 10px;
+}
+
+.pillar h3 {
+    font-size: var(--font-m);
+}
+
+.pillar p {
+    margin-top: 0.25rem;
+    font-size: var(--font-s);
+    color: var(--ink-soft);
+}
+
+@media (min-width: 56em) {
+    .about-grid {
+        grid-template-columns: 1.2fr 1fr;
+        align-items: start;
+    }
+}
+
+
+/* KARTICE (projekti) */
+
+.card-grid {
+    display: grid;
+    gap: 1.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+/* Kartica se ponaša kao keycap: na hover se podigne, na klik spusti */
+.card {
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.card:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hard-up);
+}
+
+@media (hover: hover) {
+    .card:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hard-up);
+    }
+}
+
+.card:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--black);
+    transition-duration: 0.05s;
+}
+
+.card-media {
+    margin: 0.75rem 0.75rem 0;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--accent);
+    border: 2px solid var(--black);
+    border-radius: var(--radius-img);
+}
+
+.card-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;   /* slika popuni okvir bez razvlačenja */
+    transition: transform 0.4s ease;
+}
+
+.card:hover .card-media img {
+    transform: scale(1.04);
+}
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    gap: 0.6rem;
+    padding: 1.25rem 1.25rem 1.5rem;
+}
+
+.card-body p {
+    color: var(--ink-soft);
+}
+
+.card-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font: 600 var(--font-xs) / 1 var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+}
+
+.tag {
+    display: inline-block;
+    padding: 0.35rem 0.6rem;
+    font: 700 var(--font-xs) / 1 var(--font-display);
+    color: var(--black);
+    background: var(--accent);
+    border: 2px solid var(--black);
+    border-radius: 999px;
+}
+
+.card-more {
+    margin-top: auto;
+    padding-top: 0.5rem;
+    font: 700 var(--font-s) / 1 var(--font-display);
+}
+
+.card-more span,
+.event-arrow {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.card:hover .card-more span,
+.event:hover .event-arrow {
+    transform: translateX(4px);
+}
+
+
+/* DOGAĐAJI (lista) */
+
+.event-list {
+    list-style: none;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.event {
+    display: grid;
+    grid-template-areas:
+        "thumb"
+        "date"
+        "body";
+    gap: 0.75rem;
+    padding: 0.75rem 0.75rem 1.25rem;
+    background: var(--surface);
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
+    color: inherit;
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.event:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hard-up);
+}
+
+@media (hover: hover) {
+    .event:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hard-up);
+    }
+}
+
+.event:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--black);
+    transition-duration: 0.05s;
+}
+
+.event-date {
+    grid-area: date;
+    display: flex;
+    align-items: baseline;
+    gap: 0.5rem;
+    padding-inline: 0.5rem;
+    font-family: var(--font-display);
+}
+
+.event-day {
+    font-weight: 800;
+    font-size: var(--font-l);
+    letter-spacing: -0.04em;
+}
+
+.event-year {
+    font-size: var(--font-s);
+    color: var(--ink-soft);
+}
+
+.event-thumb {
+    grid-area: thumb;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: var(--accent);
+    border: 2px solid var(--black);
+    border-radius: var(--radius-img);
+}
+
+.event-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.event-body {
+    grid-area: body;
+    padding-inline: 0.5rem;
+}
+
+.event-place {
+    margin-top: 0.25rem;
+    color: var(--ink-soft);
+}
+
+.event-arrow {
+    display: none;
+    font: 800 var(--font-xl) / 1 var(--font-display);
+}
+
+@media (min-width: 48em) {
+    .event {
+        grid-template-areas: "date thumb body arrow";
+        grid-template-columns: 7rem 14rem 1fr auto;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 0.75rem 1.5rem 0.75rem 0.75rem;
+    }
+
+    .event-date {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.1rem;
+        padding: 0;
+    }
+
+    .event-thumb {
+        aspect-ratio: 16 / 9;
+    }
+
+    .event-body {
+        padding: 0;
+    }
+
+    .event-arrow {
+        display: inline-block;
+    }
+}
+
+
+/* KONTAKT */
+
+.contact-grid {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+.contact-tile {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-height: 13rem;
+    padding: 1.5rem;
+    background: var(--c);
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
+    color: var(--black);
+    text-decoration: none;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.contact-tile:focus-visible {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hard-up);
+}
+
+@media (hover: hover) {
+    .contact-tile:hover {
+        transform: translateY(-3px);
+        box-shadow: var(--shadow-hard-up);
+    }
+}
+
+.contact-tile:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 var(--black);
+    transition-duration: 0.05s;
+}
+
+.contact-label {
+    font: 700 var(--font-xs) / 1 var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.contact-title {
+    font: 800 var(--font-xl) / 1.15 var(--font-display);
+    letter-spacing: -0.04em;
+    overflow-wrap: anywhere;
+}
+
+.contact-cta {
+    margin-top: auto;
+    font: 700 var(--font-s) / 1 var(--font-display);
+}
+
+.contact-cta span {
+    display: inline-block;
+    transition: transform 0.2s ease;
+}
+
+.contact-tile:hover .contact-cta span {
+    transform: translateX(4px);
+}
+
+
+/* ---------- 6. FOOTER ---------- */
+
+.site-footer {
+    margin-top: clamp(3rem, 8vw, 6rem);
+    padding-block: 3.5rem 1.5rem;
+    background: var(--black);
+    color: var(--white);
+    font-size: var(--font-s);
+}
+
+.site-footer a {
+    text-decoration: none;
+}
+
+.site-footer a:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--green-light);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.site-footer :focus-visible {
+    outline-color: var(--white);
+}
+
+.footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.footer-logo img {
+    height: 2.5rem;
+    width: auto;
+    filter: invert(1);   /* crni logo postaje beli */
+}
+
+.footer-brand p {
+    margin-top: 1rem;
+    color: rgb(238 238 238 / 70%);
+}
+
+.footer-col h3 {
+    margin-bottom: 0.75rem;
+    font-size: var(--font-xs);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgb(238 238 238 / 60%);
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul + h3 {
+    margin-top: 1.75rem;
+}
+
+.footer-col li + li {
+    margin-top: 0.4rem;
+}
+
+.legal div + div {
+    margin-top: 0.5rem;
+}
+
+.legal dt {
+    font-size: var(--font-xs);
+    color: rgb(238 238 238 / 60%);
+}
+
+.footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgb(238 238 238 / 20%);
+    color: rgb(238 238 238 / 60%);
+}
+
+
+/* ---------- 7. PODSTRANICE (projekat / događaj) ---------- */
+
+.page-project { --accent: var(--blue-light); }
+.page-event   { --accent: var(--orange-light); }
+.page-legal   { --accent: var(--green-light); }
+
+.back-link {
+    display: inline-block;
+    margin-top: 2rem;
+    font: 700 var(--font-s) / 1 var(--font-display);
+    text-decoration: none;
+}
+
+.back-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.detail-head {
+    padding-block: 2rem 2.5rem;
+}
+
+.detail-head h1 {
+    margin-top: 0.75rem;
+    max-width: 20ch;
+}
+
+.detail-head .highlight {
+    --hl: var(--accent);
+}
+
+.detail-lead {
+    margin-top: 1.25rem;
+    font-size: var(--font-l);
+    color: var(--ink-soft);
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+}
+
+.detail-cover {
+    overflow: hidden;
+    background: var(--accent);
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
+}
+
+.detail-cover img {
+    width: 100%;
+    height: auto;
+}
+
+.detail-body {
+    display: grid;
+    gap: 2.5rem;
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+
+.facts {
+    align-self: start;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-hard);
+}
+
+.facts div + div {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgb(17 17 17 / 15%);
+}
+
+.facts dt {
+    font: 700 var(--font-xs) / 1.2 var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--ink-soft);
+}
+
+.facts dd {
+    margin-top: 0.25rem;
+    font-weight: 600;
+}
+
+.prose {
+    max-width: 65ch;
+}
+
+/* Linkovi u tekstu: debela linija u boji stranice, a na hover
+   se "marker" podigne preko celog linka (kao podvlačenje u heroju).
+   Spoljni linkovi (otvaraju se u novom tabu) dobijaju strelicu ↗. */
+.prose a,
+.facts a {
+    font-weight: 600;
+    text-decoration: none;
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 100% 0.3em;
+    border-radius: 2px;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+    transition: background-size 0.2s ease;
+}
+
+.prose a:is(:hover, :focus-visible),
+.facts a:is(:hover, :focus-visible) {
+    background-size: 100% 100%;
+}
+
+.prose a[target="_blank"]::after,
+.facts a[target="_blank"]::after {
+    content: "↗";
+    display: inline-block;
+    margin-left: 0.15em;
+    font: 700 0.8em / 1 var(--font-display);
+    transition: transform 0.2s ease;
+}
+
+.prose a[target="_blank"]:is(:hover, :focus-visible)::after,
+.facts a[target="_blank"]:is(:hover, :focus-visible)::after {
+    transform: translate(2px, -2px);
+}
+
+.prose h2 {
+    font-size: var(--font-xl);
+    margin-top: 2.5rem;
+}
+
+.prose h2:first-child {
     margin-top: 0;
-  }
- 
-  .site-nav .keycap {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-
-  body {
-    max-width: 1200px;
-    margin: 0 auto;
-  }
 }
- 
+
+.prose p {
+    margin-top: 1rem;
+}
+
+.prose ul {
+    margin-top: 1rem;
+    padding-left: 1.25rem;
+}
+
+.prose li + li {
+    margin-top: 0.4rem;
+}
+
+.gallery {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+}
+
+.gallery img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    background: var(--accent);
+    border: 2px solid var(--black);
+    border-radius: var(--radius-img);
+}
+
+@media (min-width: 56em) {
+    .detail-body {
+        grid-template-columns: 17rem 1fr;
+        gap: 4rem;
+    }
+
+    .facts {
+        position: sticky;
+        top: 7rem;
+    }
+}
+
+
+/* ---------- 404 ---------- */
+
+.notfound {
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 1rem;
+    min-height: calc(100vh - 6rem);
+    padding-block: 3rem;
+    text-align: center;
+}
+
+.notfound-keys {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.keycap--xl {
+    --s: 1.3;
+    cursor: pointer;
+}
+
+.notfound-keys .keycap-top {
+    min-width: 1.6em;
+}
+
+.notfound-text {
+    color: var(--ink-soft);
+    font-size: var(--font-l);
+}
+
+.notfound-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+}
+
+
+/* ---------- 8. GALERIJA PREKO CELOG EKRANA (lightbox) ----------
+   Pravi se automatski iz svake .gallery (vidi script.js).
+   Pozadina se zamuti isto kao kod mobilnog menija.
+*/
+
+.gallery-item {
+    display: block;
+    padding: 0;
+    background: none;
+    border: 0;
+    border-radius: var(--radius-img);
+    cursor: zoom-in;
+    transition: transform 0.15s ease;
+}
+
+@media (hover: hover) {
+    .gallery-item:hover {
+        transform: translateY(-3px);
+    }
+}
+
+.lightbox {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: hidden;
+}
+
+.lightbox::backdrop {
+    background-color: color-mix(in srgb, var(--white) 60%, transparent);
+    -webkit-backdrop-filter: blur(6px);
+    backdrop-filter: blur(6px);
+}
+
+.lightbox[open],
+.lightbox[open]::backdrop {
+    animation: lightbox-in 0.2s ease-out;
+}
+
+@keyframes lightbox-in {
+    from { opacity: 0; }
+}
+
+/* Slike stoje jedna pored druge; skroluje se/prevlači prstom levo-desno */
+.lightbox-track {
+    display: flex;
+    height: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.lightbox-track::-webkit-scrollbar {
+    display: none;
+}
+
+.lightbox-slide {
+    flex: 0 0 100%;
+    display: grid;
+    place-items: center;
+    padding: 5rem 1rem 7rem;
+    scroll-snap-align: center;
+}
+
+.lightbox-slide img {
+    max-width: 100%;
+    max-height: calc(100dvh - 12rem);   /* visina ekrana minus prostor za dugmiće */
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border: var(--stroke-ui) solid var(--black);
+    border-radius: var(--radius-img);
+    box-shadow: var(--shadow-hard);
+}
+
+.lightbox-close {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+}
+
+.lightbox-controls {
+    position: fixed;
+    left: 50%;
+    bottom: 1.25rem;
+    translate: -50% 0;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.lightbox-count {
+    min-width: 4.5rem;
+    font: 700 var(--font-s) / 1 var(--font-display);
+    text-align: center;
+}
+
+@media (min-width: 48em) {
+    .lightbox-slide {
+        padding: 5rem 6rem 7rem;
+    }
+}
+
+
+/* ---------- MANJE POKRETA (podešavanje sistema) ---------- */
+
 @media (prefers-reduced-motion: reduce) {
-  .site-nav,
-  .site-nav .keycap { transition: none; }
-}
+    html {
+        scroll-behavior: auto;
+    }
 
-/*TEMP*/
-
-section {
-    padding: 1rem;
-    margin: 1rem;
-}
-
-img {
-    max-height: 180px;
-    margin: 0 auto;
-    border-radius: 20px;
-}
-
-.cta a {
-    margin: 0 auto;
-}
-
-/*HERO*/
-
-/*ABOUT*/
-
-.about {
-    background-color: var(--blue-light);
-    border-radius: 20px;
-}
-
-/*PROJECTS*/
-
-.projects .card {
-    margin: 1rem auto;
-    padding: 1rem 1rem;
-    background-color: var(--green-light);
-    border-radius: 20px;
-}
-
-/*EVENTS*/
-
-.events .card {
-    margin: 1rem auto;
-    padding: 1rem 1rem;
-    background-color: var(--orange-light);
-    border-radius: 20px;
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

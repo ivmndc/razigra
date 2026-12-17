@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 — Stranica ne postoji · Razigra</title>
+    <meta name="robots" content="noindex">
+
+    <!-- Putanje počinju sa "/" jer se ova stranica prikazuje na bilo kojoj adresi
+         (npr. razigra.org/nesto/pogresno). Zato lokalno, otvorena iz foldera,
+         izgleda bez stila — na serveru je u redu. -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#eeeeee">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tema (svetla/tamna) se postavlja odmah, pre prikaza stranice -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) {}
+            if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400..700;1,400..700&family=Martian+Mono:wght@400..800&display=swap">
+
+    <link rel="stylesheet" href="/stylesheet.css">
+</head>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="/" aria-label="Razigra, početna strana">
+                <img src="/logo.png" alt="Razigra" width="825" height="200">
+            </a>
+            <button type="button" class="theme-toggle" style="margin-left:auto" aria-label="Uključi/isključi tamnu temu" aria-pressed="false">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main class="container notfound">
+        <div class="notfound-keys" aria-hidden="true">
+            <span class="keycap keycap--xl green-cap"><span class="keycap-top">4</span></span>
+            <span class="keycap keycap--xl orange-cap"><span class="keycap-top">0</span></span>
+            <span class="keycap keycap--xl pink-cap"><span class="keycap-top">4</span></span>
+        </div>
+
+        <h1><span class="highlight">Game over?</span></h1>
+        <p class="notfound-text">Ova stranica ne postoji ili je premeštena.</p>
+        <p class="notfound-text" lang="en">This page doesn’t exist or has been moved.</p>
+
+        <div class="notfound-actions">
+            <a class="keycap keycap--lg blue-cap" href="/">
+                <span class="keycap-top">Na početnu</span>
+            </a>
+            <a class="keycap keycap--lg green-cap" href="/en/index.html" lang="en">
+                <span class="keycap-top">Home (EN)</span>
+            </a>
+        </div>
+    </main>
+
+    <script src="/script.js"></script>
+</body>
+</html>

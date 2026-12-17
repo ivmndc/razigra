@@ -1,122 +1,396 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Razigra — video igre za kulturu, obrazovanje i društvene promene</title>
+    <meta name="description" content="Razigra je neprofitna organizacija koja razvija i promoviše video igre kao sredstvo za kulturu, obrazovanje i društvene promene.">
+
+    <!-- Favicon -->
+    <link rel="alternate" hreflang="sr" href="https://www.razigra.org/">
+    <link rel="alternate" hreflang="en" href="https://www.razigra.org/en/">
+    <link rel="alternate" hreflang="x-default" href="https://www.razigra.org/">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#eeeeee">
+
+    <!-- Pregled linka kad se podeli (Facebook, Discord, Viber...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="sr_RS">
+    <meta property="og:site_name" content="Razigra">
+    <meta property="og:title" content="Razigra — video igre za kulturu, obrazovanje i društvene promene">
+    <meta property="og:description" content="Razvijamo i promovišemo video igre koje podstiču kritičko razmišljanje i društveni angažman.">
+    <meta property="og:url" content="https://www.razigra.org/">
+    <!-- TODO: napravi sliku za pregled linka (1200×630 px), sačuvaj kao og-image.png i otkomentariši:
+    <meta property="og:image" content="https://www.razigra.org/og-image.png">
+    -->
+
+    <!-- Fontovi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tema (svetla/tamna) se postavlja odmah, pre prikaza stranice -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) {}
+            if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400..700;1,400..700&family=Martian+Mono:wght@400..800&display=swap">
+
     <link rel="stylesheet" href="stylesheet.css">
-    <title>Razigra</title>
-    <!--Favicon-->
-    <!--Meta-->
 </head>
 <body>
-    <header class="sticky-header">
-        <a class="logo" href="#top" aria-label="Razigra, na vrh stranice">
-            <img src="logo.png" alt="Razigra Logo">
-        </a>
-        <button
-            class="menu-toggle"
-            aria-label="Open navigation menu"
-            aria-expanded="false"
-            aria-controls="primary-navigation"
-        >
-            ☰
-        </button>
-        <nav class="site-nav" id="primary-navigation">
-            <a class="keycap green-cap" href="#o-nama">
-                <span class="keycap-top">O nama</span>
+    <a class="skip-link" href="#sadrzaj">Preskoči na sadržaj</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="#top" aria-label="Razigra, na vrh stranice">
+                <img src="logo.png" alt="Razigra" width="825" height="200">
             </a>
-            <a class="keycap blue-cap" href="#projekti">
-                <span class="keycap-top">Projekti</span>
-            </a>
-            <a class="keycap orange-cap" href="#dogadjaji">
-                <span class="keycap-top">Događaji</span>
-            </a>
-            <a class="keycap pink-cap" href="#kontakt">
-                <span class="keycap-top">Kontakt</span>
-            </a>
-        </nav>
+            <button
+                class="menu-toggle"
+                aria-label="Otvori meni"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+            >☰</button>
+            <nav class="site-nav" id="primary-navigation" aria-label="Glavna navigacija">
+                <a class="keycap green-cap" href="#o-nama">
+                    <span class="keycap-top">O nama</span>
+                </a>
+                <a class="keycap blue-cap" href="#projekti">
+                    <span class="keycap-top">Projekti</span>
+                </a>
+                <a class="keycap orange-cap" href="#dogadjaji">
+                    <span class="keycap-top">Događaji</span>
+                </a>
+                <a class="keycap pink-cap" href="#kontakt">
+                    <span class="keycap-top">Kontakt</span>
+                </a>
+            </nav>
+            <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" aria-label="English version">EN</a>
+            <button type="button" class="theme-toggle" aria-label="Uključi/isključi tamnu temu" aria-pressed="false">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            </button>
+        </div>
     </header>
 
-    <main>
+    <main id="sadrzaj">
 
-        <section class="hero" id="pocetna">
-            <div class="text">
-                <div class="hero-img">
-                    <img src="image.png" alt="image">
+        <!-- ========== HERO ========== -->
+        <section class="container hero" id="pocetna">
+            <div class="hero-text">
+                <h1>Mi verujemo da video igre <span class="highlight">nisu samo zabava.</span></h1>
+                <p class="hero-lead">Razvijamo i promovišemo video igre kao sredstvo za kulturu, obrazovanje i društvene promene — podstičući kritičko razmišljanje i društveni angažman kroz svrsishodnu igru.</p>
+                <div class="hero-actions">
+                    <a class="keycap keycap--lg blue-cap" href="#projekti">
+                        <span class="keycap-top">Naši projekti</span>
+                    </a>
+                    <a class="keycap keycap--lg pink-cap" href="#kontakt">
+                        <span class="keycap-top">Postani član</span>
+                    </a>
                 </div>
-                <h1>Mi verujemo da video igre nisu samo zabava.</h1>
-                <p>Razvijamo i promovišemo video igre kao sredstva za kulturu, obrazovanje i društvene promene - podstičući kritičko razmišljanje i društveni angažman kroz svrsishodnu igru.</p>
+            </div>
+
+            <div class="hero-art" aria-hidden="true">
+                <svg viewBox="0 0 560 480" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Ružičasto dugme (kao na kontroleru) -->
+                    <g transform="translate(80 70)">
+                        <g class="float f2">
+                            <circle cx="0" cy="10" r="42" fill="var(--pink-dark)" stroke="var(--black)" stroke-width="5"/>
+                            <circle cx="0" cy="0" r="42" fill="var(--pink-light)" stroke="var(--black)" stroke-width="5"/>
+                            <path d="M-22 -12 a24 24 0 0 1 16 -14" fill="none" stroke="var(--white)" stroke-width="6" stroke-linecap="round"/>
+                        </g>
+                    </g>
+
+                    <!-- Plavi d-pad -->
+                    <g transform="translate(60 300)">
+                        <g class="float f3">
+                            <path d="M36 10h36v36h36v36h-36v36h-36v-36h-36v-36h36z" fill="var(--blue-dark)" stroke="var(--black)" stroke-width="5" stroke-linejoin="round"/>
+                            <path d="M36 0h36v36h36v36h-36v36h-36v-36h-36v-36h36z" fill="var(--blue-light)" stroke="var(--black)" stroke-width="5" stroke-linejoin="round"/>
+                        </g>
+                    </g>
+
+                    <!-- Veliki zeleni taster: play -->
+                    <g transform="translate(150 140) rotate(-8 90 85)">
+                        <g class="float f1">
+                            <g class="key">
+                                <rect x="0" y="24" width="180" height="146" rx="32" fill="var(--green-dark)" stroke="var(--black)" stroke-width="5"/>
+                                <g class="key-top">
+                                    <rect x="0" y="0" width="180" height="146" rx="32" fill="var(--green-light)" stroke="var(--black)" stroke-width="5"/>
+                                    <path d="M74 50v46l40-23z" fill="var(--black)" stroke="var(--black)" stroke-width="8" stroke-linejoin="round"/>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- Plavi taster: ?! -->
+                    <g transform="translate(330 40) rotate(12 65 60)">
+                        <g class="float f2">
+                            <g class="key">
+                                <rect x="0" y="20" width="130" height="110" rx="26" fill="var(--blue-dark)" stroke="var(--black)" stroke-width="5"/>
+                                <g class="key-top">
+                                    <rect x="0" y="0" width="130" height="110" rx="26" fill="var(--blue-light)" stroke="var(--black)" stroke-width="5"/>
+                                    <text x="65" y="57" text-anchor="middle" dominant-baseline="central" font-size="44">?!</text>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- Narandžasti taster: :) -->
+                    <g transform="translate(300 255) rotate(7 75 62)">
+                        <g class="float f3">
+                            <g class="key">
+                                <rect x="0" y="22" width="150" height="120" rx="28" fill="var(--orange-dark)" stroke="var(--black)" stroke-width="5"/>
+                                <g class="key-top">
+                                    <rect x="0" y="0" width="150" height="120" rx="28" fill="var(--orange-light)" stroke="var(--black)" stroke-width="5"/>
+                                    <text x="75" y="62" text-anchor="middle" dominant-baseline="central" font-size="50">:)</text>
+                                </g>
+                            </g>
+                        </g>
+                    </g>
+
+                    <!-- Iskrice -->
+                    <g transform="translate(500 220)">
+                        <g class="spin">
+                            <path d="M0-32C4-7 7-4 32 0 7 4 4 7 0 32-4 7-7 4-32 0-7-4-4-7 0-32z" fill="var(--orange-light)" stroke="var(--black)" stroke-width="5" stroke-linejoin="round"/>
+                        </g>
+                    </g>
+                    <g transform="translate(262 72) scale(.6)">
+                        <g class="spin spin-slow">
+                            <path d="M0-32C4-7 7-4 32 0 7 4 4 7 0 32-4 7-7 4-32 0-7-4-4-7 0-32z" fill="var(--green-light)" stroke="var(--black)" stroke-width="8" stroke-linejoin="round"/>
+                        </g>
+                    </g>
+
+                    <!-- Vijuga -->
+                    <g transform="translate(180 425)">
+                        <g class="float f1">
+                            <path d="M0 10q15-30 30 0t30 0 30 0 30 0" fill="none" stroke="var(--black)" stroke-width="15" stroke-linecap="round"/>
+                            <path d="M0 10q15-30 30 0t30 0 30 0 30 0" fill="none" stroke="var(--pink-light)" stroke-width="6" stroke-linecap="round"/>
+                        </g>
+                    </g>
+
+                    <!-- Trougao -->
+                    <g transform="translate(478 420) rotate(-14)">
+                        <g class="float f2">
+                            <path d="M0-30 28 20H-28z" fill="var(--green-light)" stroke="var(--black)" stroke-width="5" stroke-linejoin="round"/>
+                        </g>
+                    </g>
+
+                    <!-- Prsten i tačkice -->
+                    <circle cx="520" cy="112" r="16" fill="none" stroke="var(--ink)" stroke-width="5"/>
+                    <circle cx="36" cy="222" r="6" fill="var(--ink)"/>
+                    <circle cx="505" cy="335" r="6" fill="var(--ink)"/>
+                    <circle cx="300" cy="22" r="5" fill="var(--ink)"/>
+                    <circle cx="400" cy="462" r="5" fill="var(--ink)"/>
+                </svg>
             </div>
         </section>
 
-        <section class="about" id="o-nama">
-            <div class="text">
-                <p class="category-text">01 / Ko smo mi?</p>
+        <!-- ========== O NAMA ========== -->
+        <section class="container section about" id="o-nama">
+            <div class="section-head">
+                <p class="eyebrow">01 / Ko smo mi?</p>
                 <h2>Šta je Razigra?</h2>
-                <p>Mi smo neprofitna organizacija posvećena razvoju i promociji video igara kao alata za obrazovanje, kulturu i društveni angažman.</p>
-                <p>Kroz razvoj igara koje obrađuju teme iz stvarnog života, poput ekologije, mentalnog zdravlja i društvene inkluzije, podstičemo igrače da kritički razmišljaju, preispituju pitanja od javnog značaja i aktivnije promišljaju svet oko sebe.</p>
-                <p>Pored razvoja igara, organizujemo radionice, mentorske programe i javne događaje koji pružaju podršku kreativnim talentima i promovišu odgovorno stvaranje video igara. Jedan od naših ciljeva je uspostavljanje saradnje sa školama, drugim nevladinim organizacijama i ustanovama kulture radi zajedničkog kreiranja obrazovnih sadržaja i razvoja digitalnih veština.</p>
+            </div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Mi smo neprofitna organizacija posvećena razvoju i promociji video igara kao alata za obrazovanje, kulturu i društveni angažman.</p>
+                    <p>Kroz razvoj igara koje obrađuju teme iz stvarnog života, poput ekologije, mentalnog zdravlja i društvene inkluzije, podstičemo igrače da kritički razmišljaju, preispituju pitanja od javnog značaja i aktivnije promišljaju svet oko sebe.</p>
+                </div>
+                <ul class="pillars">
+                    <li class="pillar" style="--c: var(--green-light)">
+                        <span class="pillar-icon">&lt;/&gt;</span>
+                        <div>
+                            <h3>Razvoj igara</h3>
+                            <p>Igre o ekologiji, mentalnom zdravlju i društvenoj inkluziji.</p>
+                        </div>
+                    </li>
+                    <li class="pillar" style="--c: var(--orange-light)">
+                        <span class="pillar-icon">:)</span>
+                        <div>
+                            <h3>Radionice i mentorstvo</h3>
+                            <p>Podrška kreativnim talentima i odgovornom stvaranju video igara.</p>
+                        </div>
+                    </li>
+                    <li class="pillar" style="--c: var(--pink-light)">
+                        <span class="pillar-icon">&amp;</span>
+                        <div>
+                            <h3>Saradnja</h3>
+                            <p>Sa školama, nevladinim organizacijama i ustanovama kulture — za obrazovne sadržaje i digitalne veštine.</p>
+                        </div>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <section class="cta">
-            <a class="keycap blue-cap" href="google.com" target="_blank">
-                <span class="keycap-top">Postani član</span>
-            </a>
-        </section>
-
-        <section class="projects" id="projekti">
-            <p class="category-text">02 / Na čemu smo radili?</p>
-            <h2>Naši projekti</h2>
-            <div class="card-wrapper">
-                <div class="card">
-                    <img src="image.png" alt="image">
-                    <h3>Šta nije u redu sa Ustavom?</h3>
-                    <p class="project-date">2026</p>
-                    <p>Igra u kojoj učiš da prepoznaš kad neko krši Ustav. U svakom članu podmetnuta je jedna reč. Pronađi je i saznaj šta je ustavno, a šta nije. </p>
-                </div>
-                <div class="card">
-                    <img src="image.png" alt="image">
-                    <h3>Sort & Recycle</h3>
-                    <p class="project-date">2025</p>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Error recusandae quas corporis eos, repellat vitae eum impedit quisquam nulla, placeat laboriosam itaque ut quo veritatis autem dolorem neque, reprehenderit odit!</p>
-                </div>
-        </section>
-
-        <section class="events" id="dogadjaji">
-            <p class="category-text">03 / Šta smo organizovali?</p>
-            <h2>Naši događaji</h2>
-            <div class="card-wrapper">
-                <div class="card">
-                    <img src="image.png" alt="image">
-                    <h3>title</h3>
-                    <p class="project-date">2026</p>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Error recusandae quas corporis eos, repellat vitae eum impedit quisquam nulla, placeat laboriosam itaque ut quo veritatis autem dolorem neque, reprehenderit odit!</p>
-                </div>
-                <div class="card">
-                    <img src="image.png" alt="image">
-                    <h3>title</h3>
-                    <p class="project-date">2026</p>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Error recusandae quas corporis eos, repellat vitae eum impedit quisquam nulla, placeat laboriosam itaque ut quo veritatis autem dolorem neque, reprehenderit odit!</p></div>
-                <div class="card">
-                    <img src="image.png" alt="image">
-                    <h3>title</h3>
-                    <p class="project-date">2025</p>
-                    <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Error recusandae quas corporis eos, repellat vitae eum impedit quisquam nulla, placeat laboriosam itaque ut quo veritatis autem dolorem neque, reprehenderit odit!</p></div>
+        <!-- ========== PROJEKTI ========== -->
+        <section class="container section projects" id="projekti">
+            <div class="section-head">
+                <p class="eyebrow">02 / Na čemu smo radili?</p>
+                <h2>Naši projekti</h2>
+            </div>
+            <div class="card-grid">
+                <a class="card" href="projekti/ustav.html">
+                    <div class="card-media">
+                        <img src="images/projekti/ustav/ustav-cover.png" alt="" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="tag">2026</span>
+                            <span>Web igra</span>
+                        </div>
+                        <h3>Šta nije u redu sa Ustavom?</h3>
+                        <p>Igra u kojoj učiš da prepoznaš kad neko krši Ustav. U svakom članu podmetnuta je jedna reč. Pronađi je i saznaj šta je ustavno, a šta nije.</p>
+                        <span class="card-more">Saznaj više <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
+                <a class="card" href="projekti/sort-and-recycle.html">
+                    <div class="card-media">
+                        <img src="images/projekti/sort-and-recycle/sort-and-recycle-cover.jpg" alt="" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <div class="card-meta">
+                            <span class="tag">2025</span>
+                            <span>Mobilna igra</span>
+                        </div>
+                        <h3>Sort &amp; Recycle</h3>
+                        <p>Brza mobilna igra u kojoj sortiraš smeće u prave reciklažne kante — i usput naučiš šta gde ide.</p>
+                        <span class="card-more">Saznaj više <span aria-hidden="true">→</span></span>
+                    </div>
+                </a>
             </div>
         </section>
 
-        <section class="contact" id="kontakt">
-            <p class="category-text">04 / Hajde da se čujemo!</p>
-            <h2>Kontaktirajte nas</h2>
-            <!--FORM-->
-            <!--LINKS-->
+        <!-- ========== DOGAĐAJI ========== -->
+        <!-- Novi događaj: kopiraj dogadjaji/_sablon.html, popuni ga i dodaj <li> ovde (najnoviji ide prvi) -->
+        <section class="container section events" id="dogadjaji">
+            <div class="section-head">
+                <p class="eyebrow">03 / Šta smo organizovali?</p>
+                <h2>Naši događaji</h2>
+            </div>
+            <ul class="event-list">
+                <li>
+                    <a class="event" href="dogadjaji/odigraj-problem.html">
+                        <div class="event-date"><span class="event-day">23.06.</span><span class="event-year">2026</span></div>
+                        <div class="event-thumb"><img src="images/events/odigraj-problem/odigraj-problem-cover.jpg" alt="" loading="lazy"></div>
+                        <div class="event-body">
+                            <h3>Odigraj problem</h3>
+                            <p class="event-place">Impact Hub, Beograd · Panel</p>
+                        </div>
+                        <span class="event-arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="event" href="dogadjaji/razigra-selects.html">
+                        <div class="event-date"><span class="event-day">02.02.</span><span class="event-year">2026</span></div>
+                        <div class="event-thumb"><img src="images/events/razigra-selects/razigra-selects-cover.jpg" alt="" loading="lazy"></div>
+                        <div class="event-body">
+                            <h3>Razigra Selects: Indie Showcase</h3>
+                            <p class="event-place">Dorćol Platz, Beograd · Indie showcase</p>
+                        </div>
+                        <span class="event-arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+                <li>
+                    <a class="event" href="dogadjaji/difficulty-hard.html">
+                        <div class="event-date"><span class="event-day">25.11.</span><span class="event-year">2025</span></div>
+                        <div class="event-thumb"><img src="images/events/difficulty-hard/difficulty-hard-cover.png" alt="" loading="lazy"></div>
+                        <div class="event-body">
+                            <h3>Difficulty: Hard</h3>
+                            <p class="event-place">Kanvas, Beograd · Međunarodni panel</p>
+                        </div>
+                        <span class="event-arrow" aria-hidden="true">→</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ========== KONTAKT ========== -->
+        <section class="container section contact" id="kontakt">
+            <div class="section-head">
+                <p class="eyebrow">04 / Hajde da se čujemo!</p>
+                <h2>Kontaktirajte nas</h2>
+                <p class="section-lead">Pišite nam, učlanite se ili svratite na naš Discord.</p>
+            </div>
+            <div class="contact-grid">
+                <a class="contact-tile" href="https://forms.gle/jcpom8bbzYpPMAqd8" style="--c: var(--pink-light)">
+                    <span class="contact-label">Članstvo</span>
+                    <span class="contact-title">Učlani se</span>
+                    <span class="contact-text">Popuni prijavu i postani član udruženja.</span>
+                    <span class="contact-cta">Prijavi se <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="contact-tile" href="mailto:contact@razigra.org" style="--c: var(--orange-light)">
+                    <span class="contact-label">Mejl</span>
+                    <span class="contact-title">contact@razigra.org</span>
+                    <span class="contact-text">Za saradnju, predloge i pitanja.</span>
+                    <span class="contact-cta">Pošalji mejl <span aria-hidden="true">→</span></span>
+                </a>
+                <a class="contact-tile" href="https://discord.gg/puPVEw2z5D" style="--c: var(--blue-light)">
+                    <span class="contact-label">Zajednica</span>
+                    <span class="contact-title">Discord</span>
+                    <span class="contact-text">Naša zajednica — novosti, projekti i ekipa na jednom mestu.</span>
+                    <span class="contact-cta">Pridruži se <span aria-hidden="true">→</span></span>
+                </a>
+            </div>
         </section>
 
     </main>
 
-    <footer>
+    <!-- ========== FOOTER ========== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a class="footer-logo" href="#top" aria-label="Razigra, na vrh stranice">
+                        <img src="logo.png" alt="Razigra" width="825" height="200">
+                    </a>
+                    <p>Video igre za kulturu, obrazovanje i društvene promene.</p>
+                </div>
 
+                <div class="footer-col">
+                    <h3>Sajt</h3>
+                    <ul>
+                        <li><a href="#o-nama">O nama</a></li>
+                        <li><a href="#projekti">Projekti</a></li>
+                        <li><a href="#dogadjaji">Događaji</a></li>
+                        <li><a href="#kontakt">Kontakt</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Udruženje</h3>
+                    <dl class="legal">
+                        <div><dt>Naziv</dt><dd>Udruženje građana „Razigra“</dd></div>
+                        <div><dt>Osnovano</dt><dd>24. maja 2025.</dd></div>
+                        <div><dt>Sedište</dt><dd>Oračka 4, Beograd, Srbija</dd></div>
+                        <div><dt>PIB</dt><dd>115058140</dd></div>
+                        <div><dt>Matični broj</dt><dd>28399707</dd></div>
+                    </dl>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Dokumenti</h3>
+                    <ul>
+                        <li><a href="dokumenti/RAZIGRA_STATUT.pdf" target="_blank" rel="noopener">Statut (PDF)</a></li>
+                        <li><a href="politika-privatnosti.html">Politika privatnosti</a></li>
+                    </ul>
+                    <h3>Kontakt</h3>
+                    <ul>
+                        <!-- Ostale mreže (Instagram, LinkedIn...) dodaj ovde kao nove <li> -->
+                        <li><a href="mailto:contact@razigra.org">contact@razigra.org</a></li>
+                        <li><a href="https://discord.gg/puPVEw2z5D">Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Razigra. Sva prava zadržana.</p>
+                <a href="#top">Nazad na vrh ↑</a>
+            </div>
+        </div>
     </footer>
 
     <script src="script.js"></script>

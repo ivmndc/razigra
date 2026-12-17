@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Šta nije u redu sa Ustavom? — Razigra</title>
+    <meta name="description" content="An educational game where you search an article of the Constitution for one planted word — and learn to tell what is constitutional and what isn’t.">
+
+        <link rel="alternate" hreflang="sr" href="https://www.razigra.org/projekti/ustav.html">
+    <link rel="alternate" hreflang="en" href="https://www.razigra.org/en/projects/ustav.html">
+    <link rel="alternate" hreflang="x-default" href="https://www.razigra.org/projekti/ustav.html">
+    <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+    <meta name="theme-color" content="#eeeeee">
+
+    <meta property="og:type" content="article">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:site_name" content="Razigra">
+    <meta property="og:title" content="Šta nije u redu sa Ustavom? — Razigra">
+    <meta property="og:description" content="An educational game where you search an article of the Constitution for one planted word — and learn to tell what is constitutional and what isn’t.">
+    <meta property="og:url" content="https://www.razigra.org/en/projects/ustav.html">
+    <meta property="og:image" content="https://www.razigra.org/images/projekti/ustav/ustav-cover.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Tema (svetla/tamna) se postavlja odmah, pre prikaza stranice -->
+    <script>
+        (function () {
+            var t = null;
+            try { t = localStorage.getItem("theme"); } catch (e) {}
+            if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+            document.documentElement.dataset.theme = t;
+        })();
+    </script>
+
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400..700;1,400..700&family=Martian+Mono:wght@400..800&display=swap">
+
+    <link rel="stylesheet" href="../../stylesheet.css">
+</head>
+<body class="page-project">
+    <a class="skip-link" href="#sadrzaj">Skip to content</a>
+
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="logo" href="../index.html" aria-label="Razigra, home page">
+                <img src="../../logo.png" alt="Razigra" width="825" height="200">
+            </a>
+            <button
+                class="menu-toggle"
+                aria-label="Open menu"
+                aria-expanded="false"
+                aria-controls="primary-navigation"
+            >☰</button>
+            <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+                <a class="keycap green-cap" href="../index.html#o-nama">
+                    <span class="keycap-top">About us</span>
+                </a>
+                <a class="keycap blue-cap" href="../index.html#projekti" aria-current="true">
+                    <span class="keycap-top">Projects</span>
+                </a>
+                <a class="keycap orange-cap" href="../index.html#dogadjaji">
+                    <span class="keycap-top">Events</span>
+                </a>
+                <a class="keycap pink-cap" href="../index.html#kontakt">
+                    <span class="keycap-top">Contact</span>
+                </a>
+            </nav>
+            <a class="lang-switch" href="../../projekti/ustav.html" hreflang="sr" lang="sr" aria-label="Srpska verzija">SR</a>
+            <button type="button" class="theme-toggle" aria-label="Toggle dark mode" aria-pressed="false">
+                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.6 6.6 0 0 0 10.7 10.7z"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="sadrzaj" class="container">
+        <a class="back-link" href="../index.html#projekti">← All projects</a>
+
+        <header class="detail-head">
+            <p class="eyebrow">Web game · 2026 · in Serbian</p>
+            <h1><span class="highlight">Šta nije u redu sa Ustavom?</span></h1>
+            <p class="detail-lead">A game that teaches you to spot when someone is violating the Constitution. Each article has one word slipped in. Find it and learn what is constitutional and what isn’t.</p>
+            <div class="detail-actions">
+                <a class="keycap keycap--lg green-cap" href="https://ustav.razigra.org" target="_blank" rel="noopener">
+                    <span class="keycap-top">Play ▶</span>
+                </a>
+            </div>
+        </header>
+
+        <figure class="detail-cover">
+            <img src="../../images/projekti/ustav/ustav-cover.png" alt="Game cover: “Do you know when someone is violating the Constitution?”">
+        </figure>
+
+        <div class="detail-body">
+            <aside>
+                <dl class="facts">
+                    <div><dt>Year</dt><dd>2026</dd></div>
+                    <div><dt>Topic</dt><dd>Civic education</dd></div>
+                    <div><dt>Platform</dt><dd>Web — playable in the browser (in Serbian)</dd></div>
+                </dl>
+            </aside>
+
+            <article class="prose">
+                <h2>About the game</h2>
+                <p>The title translates as “What’s wrong with the Constitution?”. The player gets an article of the Constitution in which one word has been changed — and has to find which one. A single word is enough to completely change the meaning of an article, and that is exactly where the game teaches you to be a careful reader.</p>
+
+                <h2>Why we made it</h2>
+                <p>The Constitution is a document that concerns all of us, yet few people have actually read it. We wanted to show how small changes in a text can have big consequences, and to make recognizing what is unconstitutional a skill — not something we leave to others.</p>
+                <p>We made the game out of pure enthusiasm, as a passion project of our team.</p>
+
+                <h2>How to play</h2>
+                <ul>
+                    <li>Read an article of the Constitution.</li>
+                    <li>Find the word that doesn’t belong.</li>
+                    <li>Find out what the article really says, and what is constitutional and what isn’t.</li>
+                </ul>
+            </article>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col footer-brand">
+                    <a class="footer-logo" href="../index.html" aria-label="Razigra, home page">
+                        <img src="../../logo.png" alt="Razigra" width="825" height="200">
+                    </a>
+                    <p>Video games for culture, education and social change.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Site</h3>
+                    <ul>
+                        <li><a href="../index.html#o-nama">About us</a></li>
+                        <li><a href="../index.html#projekti">Projects</a></li>
+                        <li><a href="../index.html#dogadjaji">Events</a></li>
+                        <li><a href="../index.html#kontakt">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Association</h3>
+                    <dl class="legal">
+                        <div><dt>Name</dt><dd>Citizens’ Association “Razigra”</dd></div>
+                        <div><dt>Founded</dt><dd>24 May 2025</dd></div>
+                        <div><dt>Registered office</dt><dd>Oračka 4, Belgrade, Serbia</dd></div>
+                        <div><dt>Tax ID (PIB)</dt><dd>115058140</dd></div>
+                        <div><dt>Registration no.</dt><dd>28399707</dd></div>
+                    </dl>
+                </div>
+
+                <div class="footer-col">
+                    <h3>Documents</h3>
+                    <ul>
+                        <li><a href="../../dokumenti/RAZIGRA_STATUT.pdf" target="_blank" rel="noopener">Statute (PDF, in Serbian)</a></li>
+                        <li><a href="../privacy-policy.html">Privacy policy</a></li>
+                    </ul>
+                    <h3>Contact</h3>
+                    <ul>
+                        <li><a href="mailto:contact@razigra.org">contact@razigra.org</a></li>
+                        <li><a href="https://discord.gg/puPVEw2z5D">Discord</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Razigra. All rights reserved.</p>
+                <a href="../index.html">Back to home ↑</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../../script.js"></script>
+</body>
+</html>
