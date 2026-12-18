@@ -637,15 +637,18 @@ button.keycap {
     gap: 1.25rem;
 }
 
+/* Debela ivica je gore (udubljeno), jer ove kartice nisu klikabilne.
+   Debela ivica dole na sajtu znači "može da se pritisne". */
 .pillar {
     display: flex;
     gap: 1rem;
     align-items: flex-start;
+    margin-top: 6px;   /* mesto za debelu ivicu */
     padding: 1.25rem;
     background: var(--surface);
     border: var(--stroke-ui) solid var(--black);
     border-radius: var(--radius-card);
-    box-shadow: var(--shadow-hard);
+    box-shadow: 0 -6px 0 var(--black);
 }
 
 .pillar-icon {
